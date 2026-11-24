@@ -30,7 +30,7 @@ The app is built around one item at a time. When the photo is unclear, it says s
 
 - `/leaderboard` shows all-time most-scanned items and all-time most-confusing items. The confusing view ranks items with at least 5 feedback responses by the share marked incorrect.
 - `/insights` shows an all-time summary, a 7-day or 30-day scan chart in Asia/Jakarta, the material mix for that range, the top items in that range, and the all-time confusing-item list. The page states how the numbers are calculated.
-- `/slides` is a five-slide pitch deck. It is marked `noindex`.
+- `/slides` is a three-slide pitch deck. It is marked `noindex`.
 - The app includes a web app manifest, an SVG icon, and Open Graph/Twitter metadata.
 
 ## How it works

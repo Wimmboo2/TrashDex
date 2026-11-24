@@ -1,8 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 
-const TOTAL = 5;
+const TOTAL = 3;
 
 function TrashMark({ size = 26 }: { size?: number }) {
   return (
@@ -62,51 +63,37 @@ function FullscreenIcon({ active }: { active: boolean }) {
 
 const SLIDES = [
   {
-    id: "title",
-    className: "slide-title",
-    content: (
-      <>
-        <div className="title-mark">
-          <TrashMark size={58} />
-        </div>
-        <h1 className="deck-display">TrashDex</h1>
-        <p className="title-line">
-          Scan it. Sort it. <span>Get it right.</span>
-        </p>
-        <p className="title-sub">A waste scanner for everyday things.</p>
-        <div className="title-meta">
-          <span>Humans and Environment</span>
-          <span>School project</span>
-        </div>
-      </>
-    ),
-  },
-  {
     id: "problem",
     className: "slide-problem",
     content: (
       <>
         <div className="slide-split">
           <div>
-            <p className="deck-kicker">The problem</p>
-            <h2 className="deck-title">One item. One decision. And people guess.</h2>
+            <p className="deck-kicker">01 / Problem &amp; background</p>
+            <h1 className="deck-title">One item. One bin decision. Most people just guess.</h1>
+            <p className="deck-sub">
+              In Indonesia, useful waste routes are split between waste banks (bank sampah), 3R
+              facilities (TPS 3R), scrap collectors, and hazardous drop-offs (B3). Everyday bins at
+              home and school rarely explain what goes where.
+            </p>
           </div>
           <ul className="deck-points">
             <li>
-              <strong>“Plastic” is not an instruction.</strong> A bottle, a sachet, and a cup do not
-              go the same place.
+              <strong>“Plastic” is too broad to sort by.</strong> A clean PET bottle, a thin cup,
+              and a multilayer sachet look similar, but a waste bank usually only wants the bottle.
             </li>
             <li>
-              <strong>Rules vary.</strong> Nobody memorizes them at the bin.
+              <strong>Condition changes the rule.</strong> Dry cardboard goes to recycling. Greasy
+              paper, used tissue, and broken glass belong in wrapped residual waste.
             </li>
             <li>
-              <strong>A wrong guess contaminates recycling.</strong> That is worse than not
-              recycling at all.
+              <strong>One bad guess ruins a batch.</strong> Tossing food-stained packaging or a
+              loose battery into a recycling sack contaminates the clean material around it.
             </li>
           </ul>
         </div>
         <p className="deck-callout">
-          The environmental problem starts as a human decision problem.
+          Sorting breaks down at the moment someone is holding one item and does not know the rule.
         </p>
       </>
     ),
@@ -116,74 +103,101 @@ const SLIDES = [
     className: "slide-solution",
     content: (
       <>
-        <p className="deck-kicker">The product</p>
-        <h2 className="deck-title">Photo in. Clear answer out.</h2>
+        <p className="deck-kicker">02 / Project goal &amp; solution</p>
+        <h2 className="deck-title">Photo in. Practical sorting steps out.</h2>
+        <p className="deck-sub">
+          <strong>Goal:</strong> Give students and households a fast, honest answer on what one
+          waste item is and where it goes in Indonesia, with no login and no stored photos.
+        </p>
         <div className="deck-steps">
           <div className="deck-step">
             <span className="deck-step-num">1</span>
-            <h3>Take a photo</h3>
-            <p>One item, from your camera or an upload.</p>
+            <h3>Scan one item</h3>
+            <p>
+              Take a photo or upload an image in the browser. It compresses on your device and is
+              never saved to a database.
+            </p>
           </div>
           <div className="deck-step">
             <span className="deck-step-num">2</span>
-            <h3>Read the item</h3>
-            <p>The model names the item and its likely material.</p>
+            <h3>AI reads, rules decide</h3>
+            <p>
+              Gemini picks from 37 fixed item types and 13 materials. A separate rules engine writes
+              the disposal steps, so the model cannot make up advice.
+            </p>
           </div>
           <div className="deck-step">
             <span className="deck-step-num">3</span>
-            <h3>Sort it</h3>
-            <p>Get the waste stream and short disposal steps.</p>
-          </div>
-        </div>
-        <p className="deck-note">No account. No photo storage.</p>
-      </>
-    ),
-  },
-  {
-    id: "how",
-    className: "slide-how",
-    content: (
-      <>
-        <p className="deck-kicker">Under the hood</p>
-        <h2 className="deck-title">The model reads. The rules decide.</h2>
-        <div className="deck-flow" aria-label="From photo to answer">
-          <span className="deck-chip">Photo</span>
-          <span className="deck-arrow">→</span>
-          <span className="deck-chip">Model reads the item</span>
-          <span className="deck-arrow">→</span>
-          <span className="deck-chip">Checked result</span>
-          <span className="deck-arrow">→</span>
-          <span className="deck-chip">Fixed disposal rules</span>
-        </div>
-        <div className="deck-columns">
-          <div>
-            <h3>The model</h3>
+            <h3>Sort or flag it</h3>
             <p>
-              Returns a structured guess: item, material, confidence. It never writes the disposal
-              advice.
-            </p>
-          </div>
-          <div>
-            <h3>The rules</h3>
-            <p>
-              Map the material to a waste stream and short steps. A wrong label cannot silently
-              rewrite the guidance.
+              Get the waste stream and local options (waste bank, TPS 3R, B3 drop-off, or
+              residual), then mark whether the scan was right.
             </p>
           </div>
         </div>
         <p className="deck-note">
-          If the result does not fit the expected shape, the app rejects it instead of guessing.
+          Unclear or multi-item photos are rejected instead of guessed. Works in English and
+          Indonesian.
         </p>
       </>
     ),
   },
   {
-    id: "thanks",
-    className: "slide-thanks",
+    id: "rubric",
+    className: "slide-rubric",
     content: (
-      <div className="thanks-patch">
-        <h2 className="deck-thanks">Thank you.</h2>
-      </div>
+      <>
+        <p className="deck-kicker">03 / Personal success rubric &amp; action plan</p>
+        <h2 className="deck-title">How we grade the build, and what comes next.</h2>
+        <div className="deck-columns">
+          <div className="deck-col">
+            <h3 className="deck-col-title">Personal success rubric</h3>
+            <ul className="deck-points is-compact">
+              <li>
+                <strong>Fast &amp; private:</strong> A scan finishes in under 10 seconds on a phone
+                browser, requires no account, and stores zero photos.
+              </li>
+              <li>
+                <strong>Safe guidance:</strong> Covers 37 everyday items across 8 streams in EN and
+                ID, and rejects bad photos rather than guessing.
+              </li>
+              <li>
+                <strong>Real accuracy:</strong> Reaches at least 80% “correct” user feedback across
+                25+ real test scans from classmates and home use.
+              </li>
+            </ul>
+          </div>
+          <div className="deck-col">
+            <h3 className="deck-col-title">Action plan</h3>
+            <ol className="deck-plan">
+              <li>
+                <span className="deck-plan-tag">Done</span>
+                <div>
+                  <strong>Built &amp; shipped:</strong> Deployed the scanner, Indonesia rules
+                  engine, bilingual UI, leaderboard, and insights at trashdex.vercel.app.
+                </div>
+              </li>
+              <li>
+                <span className="deck-plan-tag">Now</span>
+                <div>
+                  <strong>Class &amp; home trial:</strong> Scan everyday trash with classmates until
+                  common items hit 5 feedback responses and rank on the confusion list.
+                </div>
+              </li>
+              <li>
+                <span className="deck-plan-tag">Next</span>
+                <div>
+                  <strong>Tighten weak spots:</strong> Review items flagged wrong, refine rules for
+                  tricky items like cups and sachets, and add school bin notes.
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+        <p className="deck-callout">
+          Live app: <Link href="/">trashdex.vercel.app</Link>
+        </p>
+      </>
     ),
   },
 ];
